@@ -1,0 +1,43 @@
+import { useEffect, useState } from "react";
+
+import Loader from "./components/common/Loader";
+import Aurora from "./components/common/Aurora";
+import AppRoutes from "./routes/AppRoutes";
+
+
+export default function App() {
+
+  const [loading, setLoading] = useState(true);
+
+
+  useEffect(() => {
+
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2000);
+
+
+    return () => clearTimeout(timer);
+
+  }, []);
+
+
+
+  if (loading) {
+
+    return <Loader />;
+
+  }
+
+
+
+  return (
+
+    <>
+      <Aurora />
+
+      <AppRoutes />
+    </>
+
+  );
+}
